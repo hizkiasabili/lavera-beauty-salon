@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buat janji perawatan di LAVÉRA Beauty Salon.">
+  <title>Booking | LAVÉRA Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">YOUR SELF-CARE APPOINTMENT STARTS HERE</div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">LAVÉRA<small>BEAUTY SALON</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a><a class="nav-link" href="layanan.html">Layanan</a><a class="nav-link active" href="booking.html">Booking</a><a class="nav-cta" href="booking.html">Buat Janji <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero booking-page-hero"><div class="container page-hero-content"><span class="eyebrow">MAKE TIME FOR YOURSELF</span><h1>Pesan waktumu<br><em>bersama kami.</em></h1><p>Lengkapi formulir di bawah ini untuk mengajukan jadwal perawatan di LAVÉRA.</p><div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><strong>Booking</strong></div></div></section>
+    <section class="booking-section section-pad">
+      <div class="container booking-layout">
+        <div class="booking-form-column">
+          <div class="form-heading"><span class="eyebrow">RESERVATION FORM</span><h2>Formulir booking</h2><p class="muted">Tanda <span class="required">*</span> wajib diisi.</p></div>
+          <form id="bookingForm" novalidate>
+            <div class="form-section-title"><span>01</span><h3>Informasi pelanggan</h3></div>
+            <div class="form-grid">
+              <div class="form-field full"><label for="customerName">Nama lengkap <span class="required">*</span></label><input id="customerName" name="customerName" type="text" placeholder="Masukkan nama lengkap" minlength="3" maxlength="60" required><small class="field-error" id="nameError"></small></div>
+              <div class="form-field"><label for="customerPhone">Nomor telepon <span class="required">*</span></label><input id="customerPhone" name="customerPhone" type="tel" placeholder="08xxxxxxxxxx" inputmode="numeric" maxlength="15" required><small class="field-error" id="phoneError"></small></div>
+              <div class="form-field"><label for="customerEmail">Email <span class="required">*</span></label><input id="customerEmail" name="customerEmail" type="email" placeholder="nama@email.com" required><small class="field-error" id="emailError"></small></div>
+            </div>
+            <div class="form-section-title"><span>02</span><h3>Pilih perawatan</h3></div>
+            <div class="form-grid">
+              <div class="form-field full"><label for="serviceSelect">Jenis layanan <span class="required">*</span></label><select id="serviceSelect" name="serviceSelect" required><option value="">Pilih layanan perawatan</option></select><small class="field-error" id="serviceError"></small></div>
+              <div class="form-field"><label for="bookingDate">Tanggal kunjungan <span class="required">*</span></label><input id="bookingDate" name="bookingDate" type="date" required><small class="field-error" id="dateError"></small></div>
+              <div class="form-field"><label for="bookingTime">Jam kunjungan <span class="required">*</span></label><select id="bookingTime" name="bookingTime" required><option value="">Pilih jam</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select><small class="field-error" id="timeError"></small></div>
+              <div class="form-field full"><label for="bookingNote">Catatan tambahan</label><textarea id="bookingNote" name="bookingNote" rows="3" maxlength="300" placeholder="Tuliskan kebutuhan khusus (opsional)"></textarea><small class="field-hint">Maksimal 300 karakter.</small></div>
+            </div>
+            <div class="form-alert hidden" id="formAlert" role="alert"></div>
+            <button class="button button-dark submit-button" type="submit">Konfirmasi Booking <span>↗</span></button>
+            <p class="form-disclaimer">Dengan mengirim formulir, kamu mengajukan permintaan jadwal. Tim salon perlu mengonfirmasi ketersediaan secara langsung.</p>
+          </form>
+          <div class="success-panel hidden" id="successPanel" role="status" aria-live="polite">
+            <div class="success-icon">✓</div><span class="eyebrow">REQUEST RECEIVED</span><h2>Booking berhasil dicatat!</h2><p>Permintaan booking kamu tersimpan di browser ini. Simpan kode booking berikut untuk referensi.</p><div class="booking-code" id="successCode"></div><div class="success-summary" id="successSummary"></div><button class="button button-outline" id="newBookingButton" type="button">Buat booking baru</button>
+          </div>
+        </div>
+        <aside class="booking-aside">
+          <div class="summary-card"><span class="eyebrow">YOUR APPOINTMENT</span><h3>Ringkasan pilihan</h3><div class="summary-service-icon">✧</div><p class="summary-label">LAYANAN DIPILIH</p><strong id="summaryService">Belum dipilih</strong><div class="summary-divider"></div><div class="summary-row"><span>Durasi</span><strong id="summaryDuration">—</strong></div><div class="summary-row"><span>Estimasi harga</span><strong id="summaryPrice">Rp0</strong></div><div class="summary-note">Harga dan durasi merupakan estimasi sesuai layanan yang dipilih.</div></div>
+          <div class="contact-card"><span class="eyebrow">VISIT US</span><h3>Jam operasional</h3><div class="summary-row"><span>Senin – Sabtu</span><strong>09.00 – 18.00</strong></div><div class="summary-row"><span>Minggu</span><strong>Tutup</strong></div><p>Datang 10 menit sebelum jadwal agar perawatanmu dapat dimulai dengan nyaman.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="history-section section-pad"><div class="container"><div class="section-heading"><div><span class="eyebrow">YOUR RESERVATIONS</span><h2>Riwayat booking</h2><p class="muted">Data tersimpan pada browser yang kamu gunakan.</p></div><span class="history-count" id="historyCount">0 booking</span></div><div class="history-list" id="bookingHistory"><div class="history-empty">Belum ada booking. Yuk, jadwalkan perawatan pertamamu.</div></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">LAVÉRA<small>BEAUTY SALON</small></span></a><p>Take a moment. Feel beautiful.<br>Let us take care of you.</p><div class="footer-links"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="booking.html">Booking</a></div></div><div class="container footer-bottom"><span>© <span id="currentYear"></span> LAVÉRA Beauty Salon.</span><span>Dibuat oleh Hizkia Sabili · Absen 13</span></div></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

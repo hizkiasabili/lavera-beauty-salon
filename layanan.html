@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lihat pilihan layanan perawatan LAVÉRA Beauty Salon.">
+  <title>Layanan | LAVÉRA Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">A MOMENT OF CARE, A LIFETIME OF CONFIDENCE</div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">LAVÉRA<small>BEAUTY SALON</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a><a class="nav-link active" href="layanan.html">Layanan</a><a class="nav-link" href="booking.html">Booking</a><a class="nav-cta" href="booking.html">Buat Janji <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content"><span class="eyebrow">DISCOVER YOUR TREATMENT</span><h1>Temukan perawatan<br><em>untuk dirimu.</em></h1><p>Pilih perawatan yang sesuai dengan kebutuhanmu. Setiap detail dirancang untuk membuatmu merasa nyaman dan percaya diri.</p><div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><strong>Layanan</strong></div></div>
+    </section>
+    <section class="catalog-section section-pad">
+      <div class="container">
+        <div class="catalog-top">
+          <div><span class="eyebrow">THE LAVÉRA MENU</span><h2>Menu perawatan</h2><p class="muted" id="resultCount">Menampilkan semua layanan</p></div>
+          <div class="catalog-tools">
+            <label class="search-box"><span>⌕</span><input type="search" id="serviceSearch" placeholder="Cari perawatan..." aria-label="Cari layanan"></label>
+            <button class="button button-outline filter-toggle" type="button" id="filterToggle">Filter kategori <span>⌄</span></button>
+          </div>
+        </div>
+        <div class="filter-panel" id="filterPanel">
+          <div class="filter-chips" id="categoryFilters" aria-label="Filter kategori">
+            <button class="filter-chip active" type="button" data-category="Semua">Semua</button>
+            <button class="filter-chip" type="button" data-category="Rambut">Rambut</button>
+            <button class="filter-chip" type="button" data-category="Wajah">Wajah</button>
+            <button class="filter-chip" type="button" data-category="Tubuh">Tubuh</button>
+            <button class="filter-chip" type="button" data-category="Kuku">Kuku</button>
+          </div>
+        </div>
+        <div class="service-grid catalog-grid" id="allServices" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyServices"><span>✧</span><h3>Layanan tidak ditemukan</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button class="button button-dark" id="clearSearch" type="button">Reset pencarian</button></div>
+        <div class="catalog-note"><span>✦</span><p>Harga yang tertera merupakan harga awal untuk layanan. Konsultasikan kebutuhan khususmu kepada staf salon sebelum perawatan.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">LAVÉRA<small>BEAUTY SALON</small></span></a><p>Take a moment. Feel beautiful.<br>Let us take care of you.</p><div class="footer-links"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="booking.html">Booking</a></div></div><div class="container footer-bottom"><span>© <span id="currentYear"></span> LAVÉRA Beauty Salon.</span><span>Dibuat oleh Hizkia Sabili · Absen 13</span></div></footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>
